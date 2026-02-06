@@ -26,7 +26,14 @@ SECRET_KEY = 'django-insecure-(m(o!ir5h%=y8_o)*79%2uho#z59#qw06xdp0*7z#7c1!6x0f3
 DEBUG = True
 
 ALLOWED_HOSTS = []
-ALLOWED_HOSTS = ['*']
+import os
+# Support codespace URL and localhost
+CODESPACE_NAME = os.environ.get('CODESPACE_NAME')
+codespace_host = f"{CODESPACE_NAME}-8000.app.github.dev" if CODESPACE_NAME else None
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+if codespace_host:
+    ALLOWED_HOSTS.append(codespace_host)
+ALLOWED_HOSTS.append('*')
 
 # Application definition
 
